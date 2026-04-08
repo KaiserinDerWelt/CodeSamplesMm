@@ -1,0 +1,26 @@
+// React component for webinar registration
+//Developed for internal applications with React + Graph API, ensuring reliable user registration.
+import React, { useState } from "react";
+
+function RegistrationForm() {
+  const [email, setEmail] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (email.includes("@")) {
+      submitToAPI(email); // API integration
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input 
+        type="email" 
+        value={email} 
+        onChange={e => setEmail(e.target.value)} 
+        placeholder="Enter your email"
+      />
+      <button type="submit">Register</button>
+    </form>
+  );
+}
